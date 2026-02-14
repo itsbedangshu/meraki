@@ -1,0 +1,13 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /products/{productId} {
+      // Allow everyone to read products
+      allow read: if true;
+      
+      // Allow everyone to write for now (in development)
+      // NOTE: In production, you should restrict this to authenticated admins only
+      allow write: if true;
+    }
+  }
+}
